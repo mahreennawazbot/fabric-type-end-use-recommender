@@ -17,84 +17,179 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
-        background: linear-gradient(180deg, #f8f6f0 0%, #f3f6f3 100%);
-        color: #263b3a;
+    :root {
+        --ink: #183b3a;
+        --muted: #405b5a;
+        --teal: #087f78;
+        --teal-dark: #075e59;
+        --cream: #f7faf8;
+        --line: #d5e4df;
     }
-    [data-testid="stHeader"] { background: rgba(248, 246, 240, 0.85); }
+    html, body, [class*="css"] {
+        font-family: "Aptos", "Segoe UI", sans-serif;
+        color: var(--ink);
+    }
+    .stApp {
+        background: linear-gradient(145deg, #f8fbf9 0%, #edf5f1 55%, #f8f7f1 100%);
+        color: var(--ink);
+    }
+    [data-testid="stHeader"] { background: rgba(248, 251, 249, .94); }
     [data-testid="stSidebar"] {
-        background: #e9eee8;
-        border-right: 1px solid #d8e0d8;
+        background: linear-gradient(180deg, #e5f0eb 0%, #f1f6f2 100%);
+        border-right: 1px solid #cbded5;
+    }
+    [data-testid="stSidebar"] * { color: #183b3a; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        font-size: 1.02rem;
+        font-weight: 600;
+        padding: .12rem 0;
+    }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+        color: #45635e !important;
+        font-size: .86rem;
     }
     .hero {
-        background: linear-gradient(120deg, #e8eee8 0%, #e8eff3 100%);
-        border: 1px solid #d7e1dc;
-        border-radius: 20px;
-        padding: 2rem 2.2rem;
-        margin-bottom: 1.2rem;
+        background: linear-gradient(115deg, #dcefe8 0%, #e4f0f5 55%, #f4f2e8 100%);
+        border: 1px solid #c9ded5;
+        border-radius: 24px;
+        padding: 2.4rem 2.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 28px rgba(25, 75, 65, .08);
     }
     .eyebrow {
-        color: #547a70;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
+        color: #08756d;
+        font-size: .82rem;
+        font-weight: 800;
+        letter-spacing: .13em;
         text-transform: uppercase;
     }
     .hero h1 {
-        color: #23443e;
-        font-size: clamp(2rem, 4vw, 3.1rem);
-        margin: 0.35rem 0 0.65rem 0;
+        color: #153f3b;
+        font-size: clamp(2.25rem, 4vw, 3.35rem);
+        font-weight: 800;
+        margin: .45rem 0 .8rem;
         line-height: 1.12;
     }
-    .hero p { color: #526762; font-size: 1.05rem; max-width: 850px; }
+    .hero p { color: #355653; font-size: 1.12rem; line-height: 1.65; max-width: 900px; }
     .fabric-card {
-        background: #fffefa;
-        border: 1px solid #dfe5df;
-        border-radius: 16px;
-        padding: 1.1rem 1.2rem;
-        margin-bottom: 0.9rem;
+        background: #ffffff;
+        border: 1px solid #d6e5df;
+        border-radius: 18px;
+        padding: 1.25rem 1.35rem;
+        margin-bottom: 1rem;
         min-height: 100%;
+        box-shadow: 0 5px 18px rgba(24, 59, 58, .06);
     }
-    .score {
-        color: #287767;
-        font-size: 2rem;
-        font-weight: 750;
-        line-height: 1.1;
-    }
+    .score { color: #087f78; font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
     .small-label {
-        color: #71817b;
-        font-size: 0.78rem;
+        color: #405b5a;
+        font-size: .82rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: .06em;
     }
     .best-tag {
         display: inline-block;
-        background: #dceee5;
-        color: #23664f;
+        background: #d7f1e7;
+        color: #075e4c;
         border-radius: 999px;
-        padding: 0.25rem 0.65rem;
-        font-size: 0.76rem;
-        font-weight: 700;
+        padding: .35rem .8rem;
+        font-size: .82rem;
+        font-weight: 800;
     }
     .info-note {
-        background: #edf3f5;
-        border-left: 4px solid #8eafbd;
-        border-radius: 8px;
-        padding: 0.8rem 1rem;
-        color: #435b64;
-    }
-    div.stButton > button[kind="primary"] {
-        background: #397c6d;
-        border: 1px solid #397c6d;
+        background: #e8f2f5;
+        border-left: 5px solid #258b91;
         border-radius: 10px;
+        padding: 1rem 1.15rem;
+        color: #244d55;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    /* Improve readability across Streamlit's native widgets and content */
+    .stMarkdown, .stMarkdown p, .stMarkdown li, .stText,
+    [data-testid="stCaptionContainer"] p, [data-testid="stWidgetLabel"] p {
+        color: #263f3d;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    h1, h2, h3, h4 { color: #173f3b !important; font-weight: 750 !important; }
+    h1 { letter-spacing: -.025em; }
+    [data-testid="stSelectbox"] label, [data-testid="stRadio"] label,
+    [data-testid="stCheckbox"] label, [data-testid="stTextInput"] label {
+        color: #173f3b !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+    }
+    [data-baseweb="select"] > div {
+        background: #ffffff;
+        border: 1px solid #a9c8bd;
+        border-radius: 11px;
         min-height: 2.8rem;
-        font-weight: 650;
+    }
+    [data-baseweb="select"] * { color: #183b3a !important; }
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(100deg, #087f78, #176b75);
+        color: #ffffff;
+        border: 0;
+        border-radius: 12px;
+        min-height: 3rem;
+        font-size: 1rem;
+        font-weight: 750;
+        box-shadow: 0 5px 14px rgba(8, 127, 120, .18);
     }
     div.stButton > button[kind="primary"]:hover {
-        background: #2d6659;
-        border-color: #2d6659;
+        background: #075e59;
+        color: #ffffff;
+        border-color: #075e59;
     }
-    h2, h3 { color: #294c43; }
+    div.stButton > button {
+        border-radius: 10px;
+        font-weight: 650;
+    }
+    [data-testid="stMetric"] {
+        background: #ffffff;
+        border: 1px solid #d5e4df;
+        padding: 1rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(24, 59, 58, .05);
+    }
+    [data-testid="stMetricLabel"] p { color: #405b5a !important; font-weight: 700; }
+    [data-testid="stMetricValue"] { color: #08756d !important; }
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid #d5e4df;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    [data-testid="stAlert"] { border-radius: 12px; }
+    .student-credit {
+        background: rgba(255,255,255,.72);
+        border: 1px solid #c9ded5;
+        border-radius: 14px;
+        padding: .85rem .9rem;
+        margin-top: 1rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(24,59,58,.05);
+    }
+    .student-credit .credit-title {
+        color: #08756d;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+    .student-credit .credit-name {
+        color: #153f3b;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-top: .25rem;
+    }
+    .student-credit .credit-roll {
+        color: #405b5a;
+        font-size: .82rem;
+        font-weight: 650;
+        margin-top: .1rem;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -265,6 +360,8 @@ def score_label(score):
 # Sidebar navigation
 # ------------------------------------------------------------
 st.sidebar.markdown("## 🧵 FABRICA")
+st.sidebar.markdown("**SMART FABRIC GUIDE**")
+st.sidebar.markdown("**SMART FABRIC GUIDE**")
 st.sidebar.caption("Fabric Type & End-Use Recommender")
 page = st.sidebar.radio(
     "Navigate",
@@ -607,5 +704,17 @@ if st.sidebar.button("↻ Reset selections and results", use_container_width=Tru
         st.session_state.pop(key, None)
     st.rerun()
 
+st.sidebar.markdown(
+    """
+    <div class="student-credit">
+        <div class="credit-title">Project Developed By</div>
+        <div class="credit-name">Mahreen Nawaz</div>
+        <div class="credit-roll">Roll No. 25TE028</div>
+        <div class="credit-roll">Textile Engineering</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.markdown("---")
-st.caption("Fabric Type & End-Use Recommender • Educational Textile Engineering Project")
+st.caption("🧵 Fabric Type & End-Use Recommender  •  Textile Engineering Project")
